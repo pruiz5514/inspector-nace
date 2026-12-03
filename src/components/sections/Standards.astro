@@ -1,0 +1,73 @@
+---
+import { Icon } from "astro-icon/components";
+
+// Dos paneles a sangre, sin contenedor: cada uno lleva su propio relleno
+// y su fondo. Apilados en móvil, lado a lado desde lg.
+
+const panels = [
+  {
+    title: "Normas de referencia",
+    background: "bg-gray-light",
+    items: [
+      "SSPC-SP",
+      "ISO 8501-1",
+      "SSPC-PA 2",
+      "ASTM D4541",
+      "ASTM D3359",
+      "AMPP SP0188",
+    ],
+    link: { href: "#servicios", label: "Servicios" },
+  },
+  {
+    title: "Certificaciones",
+    background: "bg-sky",
+    items: [
+      "NACE CIP 1 (2007)",
+      "NACE CIP 2 (2011, recertificado en 2025)",
+      "Instalador certificado de cintas de refuerzo mecánico Clock Spring",
+      "N.º de certificado: [PENDIENTE]",
+    ],
+    link: null,
+  },
+];
+---
+
+<section aria-label="Normas y certificaciones" class="lg:grid lg:grid-cols-2">
+  {
+    panels.map((panel) => (
+      <div
+        class:list={[
+          panel.background,
+          "px-5 py-12 lg:px-[clamp(20px,5vw,72px)] lg:py-[clamp(44px,6vw,80px)]",
+        ]}
+      >
+        <h2 class="mb-5 text-[28px] lg:mb-6 lg:text-[clamp(28px,3vw,36px)]">
+          {panel.title}
+        </h2>
+
+        <ul
+          class:list={[
+            "border-t border-ink/35",
+            panel.link ? "mb-6 lg:mb-7" : "",
+          ]}
+        >
+          {panel.items.map((item) => (
+            <li class="border-b border-ink/20 py-[13px] text-[17px] lg:text-[18px]">
+              {item}
+            </li>
+          ))}
+        </ul>
+
+        {panel.link && (
+          <a
+            class="inline-flex items-center gap-1.5 font-semibold text-ocean no-underline hover:underline"
+            href={panel.link.href}
+          >
+            {panel.link.label}
+            <Icon name="lucide:arrow-right" class="size-[1em]" aria-hidden="true" />
+          </a>
+        )}
+      </div>
+    ))
+  }
+</section>
