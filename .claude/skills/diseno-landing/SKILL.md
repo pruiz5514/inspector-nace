@@ -65,10 +65,23 @@ Un solo `h1` en toda la página: «Inspector NACE CIP 2 en Colombia».
 
 ## Rejilla y ritmo
 
-- `.container-page`: `padding-inline:20px` en móvil → `max-width:1200px; margin-inline:auto; padding-inline:clamp(20px,4vw,40px)` desde 900 px.
-- `.grid-12`: una columna en móvil → `grid-template-columns:repeat(12,minmax(0,1fr)); column-gap:24px` desde 900 px. Al colapsar, `row-gap:36px`.
-- `.section`: `padding-block:56px` en móvil → `clamp(64px,8vw,112px)` desde 900 px.
-- Patrón que se repite en escritorio: título en `grid-column:span 4`, contenido en `6/-1` (en servicios, preguntas y contacto). En «cómo trabajo» el título va en `span 3` y los pasos en `4/-1`.
+Solo `container-page` es una utilidad propia. El ritmo vertical y la rejilla se escriben con utilidades de Tailwind, y **estas son las cadenas canónicas**: cópialas tal cual para que todas las secciones respiren igual.
+
+```astro
+<!-- Ritmo vertical de sección: 56px en móvil, clamp(64,8vw,112) desde lg -->
+<section class="py-14 lg:py-[clamp(64px,8vw,112px)]">
+
+  <!-- Contenedor + rejilla de 12 columnas (una sola columna en móvil) -->
+  <div class="container-page grid gap-y-9 lg:grid-cols-12 lg:items-start lg:gap-x-6 lg:gap-y-0">
+
+    <div class="lg:col-span-4">…título…</div>       <!-- span 4 -->
+    <div class="lg:col-span-7 lg:col-start-6">…</div> <!-- de la 6 al final -->
+```
+
+- `container-page`: 1200 px con `padding-inline:clamp(20px,4vw,40px)`, que en móvil ya resuelve a los 20 px del diseño.
+- El hueco entre columnas es **24 px** (`gap-x-6`) y al colapsar a una columna el hueco entre filas es **36 px** (`gap-y-9`).
+- El reparto que se repite en escritorio: título en `lg:col-span-4`, contenido en `lg:col-span-7 lg:col-start-6` (servicios, preguntas, contacto). En «cómo trabajo» el título va en `lg:col-span-3` y los pasos en `lg:col-span-9 lg:col-start-4`.
+- Dos secciones no siguen el ritmo estándar y es a propósito: la declaración (`Statement`) lleva un relleno inferior muy corto porque enlaza con Servicios, y el hero tiene alto propio.
 
 ## Formas
 
@@ -180,9 +193,10 @@ Tailwind 4 con el plugin de Vite. El orden de preferencia, de arriba abajo:
      --text-h1:         clamp(36px, 5.2vw, 64px);
      --text-h2-section: clamp(30px, 3.4vw, 40px);
      --text-h2-dark:    clamp(34px, 4.2vw, 52px);
+     --text-statement:  clamp(26px, 3.1vw, 42px);
    }
    ```
-   Eso da `text-h1`, `text-h2-section`, `text-h2-dark`.
+   Eso da `text-h1`, `text-h2-section`, `text-h2-dark` y `text-statement`.
 3. **Un componente de Astro** cuando el patrón se repite con marcado, no solo con clases: `Button.astro`, `WhatsappLink.astro`, `WorkCard.astro`. En Tailwind lo que se reutiliza es el componente, no una clase con `@apply`. **No uses `@apply`.**
 4. **Dos utilidades propias**, registradas con `@utility` en `global.css`, porque se repiten mucho y una de ellas estiliza descendientes (algo que las utilidades no expresan):
    - `container-page` — el contenedor de 1200 px con su `padding-inline`; sale 11 veces.

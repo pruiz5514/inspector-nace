@@ -1,0 +1,90 @@
+---
+import { Icon } from "astro-icon/components";
+
+// Primera sección con la rejilla de 12 columnas: título a la izquierda
+// (span 4) y lista a la derecha (de la 6 al final). En móvil, una columna.
+
+const services = [
+  {
+    name: "Preparación de superficie y evaluación de sales",
+    detail: "Limpieza y contenido de sales solubles antes de aplicar.",
+  },
+  {
+    name: "Perfil de anclaje",
+    detail: "Rugosidad exigida por la especificación y el fabricante.",
+  },
+  {
+    name: "Condiciones ambientales y punto de rocío",
+    detail: "Temperatura de superficie y humedad durante la aplicación.",
+  },
+  {
+    name: "Espesor de película seca (DFT)",
+    detail: "Medición por capa y total frente al rango especificado.",
+  },
+  {
+    name: "Adherencia y pruebas de curado",
+    detail: "Ensayos de adherencia y verificación del curado del sistema.",
+  },
+  {
+    name: "Detección de discontinuidades (holiday)",
+    detail: "Localización de poros y fallas en el recubrimiento.",
+  },
+  {
+    name: "Calificación de procedimientos y homologación de sistemas de recubrimiento",
+    detail: "Revisión de procedimientos y homologación de sistemas.",
+  },
+  {
+    name: "Informes, registro de hallazgos y revisión de dossier",
+    detail: "Registro trazable de lo medido y de las no conformidades.",
+  },
+];
+---
+
+<section
+  id="servicios"
+  aria-labelledby="h-serv"
+  class="py-14 lg:py-[clamp(64px,8vw,112px)]"
+>
+  <div
+    class="container-page grid gap-y-9 lg:grid-cols-12 lg:items-start lg:gap-x-6 lg:gap-y-0"
+  >
+    <div class="lg:col-span-4">
+      <h2 id="h-serv" class="text-[30px] lg:text-h2-section">
+        Servicios de inspección
+      </h2>
+      <p class="mt-4 text-ink-muted lg:mt-5 lg:max-w-[34ch]">
+        Del sustrato al acabado: cada etapa se mide, se registra y se compara
+        con la especificación del proyecto.
+      </p>
+    </div>
+
+    <div class="lg:col-span-7 lg:col-start-6">
+      <ul class="mt-7 border-t border-navy lg:mt-0">
+        {
+          services.map((service) => (
+            <li class="grid grid-cols-[minmax(0,1fr)_24px] items-center gap-3 border-b border-line py-[18px] lg:grid-cols-[minmax(0,1fr)_32px] lg:gap-4 lg:py-5">
+              <div>
+                <strong class="block text-[18px] leading-[1.3] font-semibold text-navy lg:text-[19px]">
+                  {service.name}
+                </strong>
+                <span class="mt-[3px] block text-[15.5px] leading-[1.45] text-ink-muted lg:mt-0.5 lg:text-[16.5px]">
+                  {service.detail}
+                </span>
+              </div>
+              <Icon
+                name="lucide:arrow-right"
+                class="size-5 justify-self-end text-ocean lg:size-[22px]"
+                aria-hidden="true"
+              />
+            </li>
+          ))
+        }
+      </ul>
+
+      <p class="mt-6 lg:mt-[26px]">
+        <strong class="font-semibold text-navy">Además:</strong> capacitación y
+        asesoría técnica a contratistas y equipos de QA/QC.
+      </p>
+    </div>
+  </div>
+</section>
