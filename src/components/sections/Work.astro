@@ -1,0 +1,210 @@
+---
+import { Icon } from "astro-icon/components";
+import Button from "../ui/Button.astro";
+import WorkCard from "./WorkCard.astro";
+import { works, workFilters } from "../../data/work";
+
+// Filtros, carrusel con scroll-snap y ventana de detalle.
+//
+// El tablero resolvía el detalle con una capa absoluta dentro de la
+// sección, porque el lienzo de diseño no puede usar más. Aquí es un
+// <dialog> nativo: atrapa el foco, se cierra con Escape y deja el resto
+// de la página inerte, todo sin escribirlo.
+---
+
+<section
+  id="trabajos"
+  aria-labelledby="h-trab"
+  class="py-14 lg:py-[clamp(64px,8vw,112px)]"
+  data-work
+>
+  <div class="container-page">
+    <div
+      class="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-3"
+    >
+      <h2 id="h-trab" class="text-[30px] lg:text-h2-section">Trabajos</h2>
+      <button
+        type="button"
+        class="font-semibold text-ocean hover:underline"
+        data-filter="all"
+        data-show-all
+      >
+        Ver todos los trabajos →
+      </button>
+    </div>
+
+    <!-- Filtros: en móvil sangran al borde y se desplazan en horizontal -->
+    <div
+      class="-mx-5 mt-6 mb-6 flex gap-2 overflow-x-auto px-5 [scrollbar-width:none] lg:mx-0 lg:mt-7 lg:mb-8 lg:flex-wrap lg:gap-2.5 lg:overflow-visible lg:px-0 [&::-webkit-scrollbar]:hidden"
+      role="group"
+      aria-label="Filtrar trabajos por activo"
+    >
+      {
+        workFilters.map((filter) => (
+          <button
+            type="button"
+            class="min-h-11 shrink-0 cursor-pointer rounded-full border border-ocean bg-white px-[18px] text-[15px] leading-none font-medium whitespace-nowrap text-ocean aria-pressed:bg-ocean aria-pressed:text-white"
+            data-filter={filter.id}
+            aria-pressed={filter.id === "all" ? "true" : "false"}
+          >
+            {filter.label}
+          </button>
+        ))
+      }
+    </div>
+
+    <div
+      class="-mx-5 flex snap-x snap-mandatory gap-3.5 overflow-x-auto scroll-pl-5 px-5 pb-1 [scrollbar-width:none] lg:mx-0 lg:gap-5 lg:scroll-pl-0 lg:px-0 [&::-webkit-scrollbar]:hidden"
+      data-track
+      tabindex="0"
+      role="region"
+      aria-label="Carrusel de trabajos"
+    >
+      {works.map((work) => <WorkCard work={work} />)}
+
+      <div
+        class="flex aspect-4/5 shrink-0 basis-[82%] snap-start items-center justify-center border-2 border-dashed border-[#7A8794] p-6 text-center text-[16px] text-ink-muted lg:aspect-3/4 lg:basis-[min(300px,78%)]"
+      >
+        [PENDIENTE] Agregar trabajo y foto
+      </div>
+    </div>
+
+    <p class="py-6 text-ink-muted" data-empty hidden={works.length > 0}>
+      Aún no hay trabajos registrados en esta categoría.
+    </p>
+
+    <div class="mt-5 flex items-center justify-between lg:mt-6 lg:justify-end lg:gap-2">
+      <button
+        type="button"
+        class="flex size-13 cursor-pointer items-center justify-center rounded-full border border-ocean bg-white text-ocean hover:bg-ocean hover:text-white"
+        data-scroll="-1"
+        aria-label="Trabajos anteriores"
+      >
+        <Icon name="lucide:arrow-left" class="size-6" aria-hidden="true" />
+      </button>
+      <button
+        type="button"
+        class="flex size-13 cursor-pointer items-center justify-center rounded-full border border-ocean bg-white text-ocean hover:bg-ocean hover:text-white"
+        data-scroll="1"
+        aria-label="Trabajos siguientes"
+      >
+        <Icon name="lucide:arrow-right" class="size-6" aria-hidden="true" />
+      </button>
+    </div>
+  </div>
+
+  <dialog
+    class="m-auto mb-0 max-h-full w-full overflow-auto bg-white p-0 backdrop:bg-navy/90 lg:mx-auto lg:mb-auto lg:max-h-[calc(100%-2rem)] lg:max-w-[920px]"
+    data-dialog
+    aria-labelledby="m-title"
+  >
+    <div class="relative aspect-video bg-photo-2 lg:aspect-16/9">
+      <span
+        class="absolute inset-x-0 top-[44%] text-center text-[15px] text-on-photo lg:top-[46%]"
+      >
+        [PENDIENTE] Foto del trabajo
+      </span>
+    </div>
+
+    <div class="px-5 pt-[22px] pb-6 lg:p-[clamp(20px,3vw,36px)]">
+      <span
+        class="mb-3 inline-block bg-sky-light px-2.5 py-[5px] text-[14px] text-navy lg:mb-3.5"
+        data-dialog-tag></span>
+      <h3 id="m-title" class="text-[26px] lg:text-[clamp(26px,3vw,34px)]" data-dialog-title>
+      </h3>
+      <p class="mt-3.5 max-w-[62ch] text-ink-muted" data-dialog-scope></p>
+
+      <div class="mt-6 flex flex-wrap gap-3 lg:mt-[26px]">
+        <Button href="#contacto" variant="primary" data-dialog-close>
+          Solicitar cotización
+        </Button>
+        <Button variant="outline-blue" data-dialog-close>Cerrar</Button>
+      </div>
+    </div>
+  </dialog>
+</section>
+
+<script>
+  const section = document.querySelector<HTMLElement>("[data-work]");
+
+  if (section) {
+    const track = section.querySelector<HTMLElement>("[data-track]")!;
+    const dialog = section.querySelector<HTMLDialogElement>("[data-dialog]")!;
+    const emptyMessage = section.querySelector<HTMLElement>("[data-empty]")!;
+    const chips = Array.from(
+      section.querySelectorAll<HTMLButtonElement>("[data-filter]"),
+    );
+    const cards = Array.from(
+      section.querySelectorAll<HTMLButtonElement>("[data-work-card]"),
+    );
+
+    // --- Filtros ---------------------------------------------------------
+    const applyFilter = (value: string) => {
+      chips.forEach((chip) => {
+        // "Ver todos" comparte el valor "all" pero no es una píldora.
+        if (chip.hasAttribute("data-show-all")) return;
+        chip.setAttribute("aria-pressed", String(chip.dataset.filter === value));
+      });
+
+      let visible = 0;
+      cards.forEach((card) => {
+        const matches = value === "all" || card.dataset.category === value;
+        card.hidden = !matches;
+        if (matches) visible += 1;
+      });
+
+      emptyMessage.hidden = visible > 0;
+      track.scrollTo({ left: 0 });
+    };
+
+    chips.forEach((chip) =>
+      chip.addEventListener("click", () => applyFilter(chip.dataset.filter!)),
+    );
+
+    // --- Carrusel --------------------------------------------------------
+    section.querySelectorAll<HTMLButtonElement>("[data-scroll]").forEach((button) => {
+      button.addEventListener("click", () => {
+        const card = track.querySelector<HTMLElement>(
+          "[data-work-card]:not([hidden])",
+        );
+        const gap = parseFloat(getComputedStyle(track).columnGap) || 20;
+        const step = (card?.getBoundingClientRect().width ?? 300) + gap;
+        track.scrollBy({
+          left: Number(button.dataset.scroll) * step,
+          behavior: "smooth",
+        });
+      });
+    });
+
+    // --- Ventana de detalle ----------------------------------------------
+    const fill = (selector: string, value: string) => {
+      const node = dialog.querySelector<HTMLElement>(selector);
+      if (node) node.textContent = value;
+    };
+
+    cards.forEach((card) => {
+      card.addEventListener("click", () => {
+        fill("[data-dialog-tag]", card.dataset.tag ?? "");
+        fill("[data-dialog-title]", card.dataset.title ?? "");
+        fill("[data-dialog-scope]", card.dataset.scope ?? "");
+        dialog.showModal();
+      });
+    });
+
+    dialog.querySelectorAll("[data-dialog-close]").forEach((button) =>
+      button.addEventListener("click", () => dialog.close()),
+    );
+
+    // Pulsar el fondo cierra. El <dialog> ocupa todo el viewport, así que
+    // hay que comprobar que el clic cayó fuera del panel.
+    dialog.addEventListener("click", (event) => {
+      const box = dialog.getBoundingClientRect();
+      const outside =
+        event.clientX < box.left ||
+        event.clientX > box.right ||
+        event.clientY < box.top ||
+        event.clientY > box.bottom;
+      if (outside) dialog.close();
+    });
+  }
+</script>
