@@ -161,9 +161,10 @@ import { Icon } from "astro-icon/components";
 **Un solo juego de iconos: `lucide`.** No añadas otros juegos de Iconify, ni para una sola pieza: un juego entero son megas en `node_modules` a cambio de un icono.
 
 - **`lucide:*`** coincide con el diseño (trazo uniforme, remates redondos). Lucide los trae a `stroke-width:2`; `global.css` los normaliza a los **1,5** del diseño con una regla que apunta a las formas, porque el atributo de presentación del `<path>` le gana a la herencia. No lo vuelvas a declarar en el componente.
-- **Lo que no exista en Lucide va como archivo** en `src/icons/` y se usa sin prefijo de juego: `src/icons/whatsapp.svg` → `<Icon name="whatsapp" />`. Deja en el archivo un comentario con su procedencia y licencia.
+- **Lo que no exista en Lucide se dibuja a mano** y va como archivo en `src/icons/`, usándose sin prefijo de juego: `src/icons/linkedin.svg` → `<Icon name="linkedin" />`. **No instales otro juego de Iconify para sacar un icono, ni siquiera temporalmente con `--no-save`.** Construye la forma con primitivas (`rect`, `circle`, `path`) y usa `fill-rule="evenodd"` para calar los huecos de una marca; comprueba el resultado al tamaño real de uso, no solo ampliado.
 - El caso típico son las **marcas**, que son macizas y sin trazo: la **única excepción** a la regla de iconos de línea. La de WhatsApp se acepta porque se reconoce al instante y eso ayuda a la conversión; no la sustituyas por un icono de línea genérico.
 - El tamaño se da con utilidades (`size-6`, `size-[26px]`), no con atributos `width`/`height`.
+- Comenta con `{/* … */}` en la plantilla o con `//` en el frontmatter, **nunca con `<!-- … -->`**: los comentarios HTML viajan al navegador, y las notas de implementación no son para quien visita la página.
 - Decorativos con `aria-hidden="true"`; si el icono es la única etiqueta de un control, el `aria-label` va en el control, no en el icono.
 
 ## Breakpoints
@@ -201,10 +202,8 @@ Tailwind 4 con el plugin de Vite. El orden de preferencia, de arriba abajo:
 4. **Dos utilidades propias**, registradas con `@utility` en `global.css`, porque se repiten mucho y una de ellas estiliza descendientes (algo que las utilidades no expresan):
    - `container-page` — el contenedor de 1200 px con su `padding-inline`; sale 11 veces.
    - `dark-section` — fondo `navy` y los colores de títulos, párrafos, bordes y foco de todo lo que lleva dentro; sale 4 veces.
-5. **`<style>` dentro del componente**, como último recurso y solo para lo que en utilidades queda ilegible. Son tres casos concretos, y no hay más:
-   - los velos degradados del hero (`Hero.astro`);
-   - la colocación del collage del perfil en `xl:` (`Profile.astro`);
-   - el carrusel con `scroll-snap` y sangrado al borde, y el `env(safe-area-inset-bottom)` de la barra inferior (`Work.astro`, `StickyBar.astro`).
+5. **`<style>` dentro del componente**, como último recurso y solo para lo que en utilidades queda ilegible. Hasta ahora hace falta **en un único sitio**: los velos degradados del hero (`Hero.astro`), porque cambian de dirección y de paradas entre móvil y escritorio.
+   El collage del perfil y el carrusel de trabajos se escribieron íntegros con utilidades, incluidos el posicionamiento absoluto en `xl:`, los desbordes negativos, el `scroll-snap` y el sangrado al borde. Antes de abrir un `<style>`, inténtalo con utilidades: casi siempre salen.
 
 Las preguntas frecuentes sí se resuelven con utilidades: `open:` y `after:content-['+']` cubren el marcador sin CSS suelto.
 

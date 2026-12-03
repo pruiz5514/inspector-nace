@@ -22,7 +22,7 @@ import { site, navLinks } from "../../data/site";
       <span class="text-[12.5px] text-ink-muted lg:text-[13px]">{site.role}</span>
     </a>
 
-    <!-- Menú de escritorio -->
+    {/* Menú de escritorio */}
     <nav class="hidden lg:flex lg:justify-center lg:gap-[34px]" aria-label="Principal">
       {
         navLinks.map((link) => (
@@ -37,7 +37,7 @@ import { site, navLinks } from "../../data/site";
       }
     </nav>
 
-    <!-- Acciones de escritorio -->
+    {/* Acciones de escritorio */}
     <div class="hidden lg:flex lg:items-center lg:gap-2">
       <Button href="#contacto" variant="outline-blue" size="compact">
         Solicitar cotización
@@ -60,7 +60,7 @@ import { site, navLinks } from "../../data/site";
       </a>
     </div>
 
-    <!-- Menú móvil: <details> nativo, sin JavaScript -->
+    {/* Menú móvil: <details> nativo, sin JavaScript */}
     <details class="group lg:hidden">
       <summary
         class="flex size-11 cursor-pointer list-none items-center justify-center rounded-full text-ocean [&::-webkit-details-marker]:hidden"

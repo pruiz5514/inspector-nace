@@ -8,6 +8,10 @@ export const site = {
   whatsapp:
     "https://wa.me/573155683037?text=Hola%2C%20quiero%20cotizar%20una%20inspecci%C3%B3n",
   city: "Medellín, Colombia",
+  // [PENDIENTE] URL del perfil de LinkedIn. No aparece en el diseño ni en
+  // CLAUDE.md. Mientras esté vacía, el pie muestra el marcador en vez de
+  // un enlace roto.
+  linkedin: "",
 } as const;
 
 export const navLinks = [

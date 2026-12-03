@@ -1,0 +1,135 @@
+---
+import { Icon } from "astro-icon/components";
+import { site } from "../../data/site";
+
+// Columnas de enlaces: 2 en móvil, 3 desde sm, 5 desde lg.
+//
+// El tablero móvil omite la columna de contacto; aquí se mantiene en
+// todos los tamaños, porque es donde vive el LinkedIn y porque el correo
+// a mano es más útil que un enlace menos.
+
+const year = new Date().getFullYear();
+
+const columns = [
+  {
+    title: "Servicios",
+    links: [
+      { href: "#servicios", label: "Inspección de recubrimientos" },
+      { href: "#servicios", label: "Calificación de procedimientos" },
+      { href: "#servicios", label: "Informes y dossier" },
+    ],
+  },
+  {
+    title: "Industrias",
+    links: [
+      { href: "#industrias", label: "Gasoductos y oleoductos" },
+      { href: "#industrias", label: "Tanques" },
+      { href: "#industrias", label: "Estructuras metálicas" },
+    ],
+  },
+  {
+    title: "Trabajos",
+    links: [
+      { href: "#trabajos", label: "Todos los trabajos" },
+      { href: "#trabajos", label: "Gasoductos" },
+      { href: "#trabajos", label: "Tanques" },
+    ],
+  },
+  {
+    title: "Perfil",
+    links: [
+      { href: "#perfil", label: site.name },
+      { href: "#preguntas", label: "Preguntas frecuentes" },
+    ],
+  },
+];
+
+const linkClass = "text-ink-muted no-underline hover:text-ocean hover:underline";
+---
+
+<footer class="border-t border-line bg-white">
+  <div class="container-page pt-11 pb-7 lg:pt-14 lg:pb-9">
+    <div
+      class="grid grid-cols-2 gap-x-5 gap-y-7 sm:grid-cols-3 lg:grid-cols-5 lg:gap-x-6"
+    >
+      {
+        columns.map((column) => (
+          <div>
+            <h3 class="mb-2.5 text-[15px] font-semibold lg:mb-3">
+              {column.title}
+            </h3>
+            <ul>
+              {column.links.map((link) => (
+                <li class="mb-2 text-[15.5px] leading-[1.4] lg:text-[16px]">
+                  <a class={linkClass} href={link.href}>
+                    {link.label}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
+        ))
+      }
+
+      <div>
+        <h3 class="mb-2.5 text-[15px] font-semibold lg:mb-3">Contacto</h3>
+        <ul>
+          <li class="mb-2 text-[15.5px] leading-[1.4] lg:text-[16px]">
+            <a class={linkClass} href={`mailto:${site.email}`}>{site.email}</a>
+          </li>
+          <li class="mb-2 text-[15.5px] leading-[1.4] lg:text-[16px]">
+            <a
+              class={`${linkClass} inline-flex items-center gap-1.5`}
+              href={site.whatsapp}
+              target="_blank"
+              rel="noopener"
+              aria-label={`Escribir por WhatsApp al ${site.phoneDisplay}`}
+            >
+              <Icon name="whatsapp" class="size-4" aria-hidden="true" />
+              {site.phoneDisplay}
+            </a>
+          </li>
+          <li class="mb-2 text-[15.5px] leading-[1.4] text-ink-muted lg:text-[16px]">
+            {site.city}
+          </li>
+          <li class="mb-2 text-[15.5px] leading-[1.4] lg:text-[16px]">
+            {
+              site.linkedin ? (
+                <a
+                  class={`${linkClass} inline-flex items-center gap-1.5`}
+                  href={site.linkedin}
+                  target="_blank"
+                  rel="noopener"
+                >
+                  <Icon name="linkedin" class="size-4" aria-hidden="true" />
+                  LinkedIn
+                </a>
+              ) : (
+                <span class="inline-flex items-center gap-1.5 text-ink-muted">
+                  <Icon name="linkedin" class="size-4" aria-hidden="true" />
+                  LinkedIn [PENDIENTE]
+                </span>
+              )
+            }
+          </li>
+        </ul>
+      </div>
+    </div>
+
+    <div
+      class="mt-8 grid gap-2.5 border-t border-line pt-[18px] text-[14.5px] text-ink-muted lg:mt-10 lg:flex lg:flex-wrap lg:justify-between lg:gap-x-7 lg:gap-y-2.5 lg:pt-5 lg:text-[15px]"
+    >
+      <span>
+        {site.name} · Inspector NACE CIP 2 (hoy AMPP CIP 2) · © {year}
+      </span>
+      <details>
+        <summary
+          class="flex min-h-11 cursor-pointer items-center lg:min-h-0"
+        >
+          Aviso de privacidad
+        </summary>
+        <p class="mt-1 lg:mt-2">[PENDIENTE] Texto por definir con el titular.</p>
+      </details>
+    </div>
+  </div>
+</footer>

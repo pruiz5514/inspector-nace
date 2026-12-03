@@ -1,0 +1,62 @@
+---
+// Los cuatro pasos. En móvil son filas con el número en una pista de
+// 56px; desde sm pasan a 2 columnas y desde lg a las cuatro en línea,
+// separadas por filetes verticales.
+//
+// El relleno superior es corto a propósito: viene justo detrás del perfil.
+
+const steps = [
+  {
+    title: "Alcance y plan de inspección",
+    detail: "Se define qué se inspecciona y en qué puntos.",
+  },
+  {
+    title: "Inspección en sitio",
+    detail: "Mediciones y ensayos en obra, según el plan.",
+  },
+  {
+    title: "Reporte de no conformidades",
+    detail: "Cada hallazgo se registra y se comunica.",
+  },
+  {
+    title: "Informe final",
+    detail: "Resultados y hallazgos documentados al cierre.",
+  },
+];
+---
+
+<section
+  aria-labelledby="h-como"
+  class="pt-6 pb-14 lg:py-[clamp(64px,8vw,112px)]"
+>
+  <div
+    class="container-page grid gap-y-9 lg:grid-cols-12 lg:items-start lg:gap-x-6 lg:gap-y-0"
+  >
+    <h2 id="h-como" class="text-[30px] lg:col-span-3 lg:text-h2-section">
+      Cómo trabajo
+    </h2>
+
+    <div
+      class="mt-7 border-t border-navy sm:grid sm:grid-cols-2 lg:col-span-9 lg:col-start-4 lg:mt-0 lg:grid-cols-4"
+    >
+      {
+        steps.map((step, index) => (
+          <div class="grid grid-cols-[56px_minmax(0,1fr)] gap-x-3 border-b border-line py-[22px] sm:block sm:border-r sm:pt-6 sm:pr-5 sm:pb-7 sm:[&:nth-child(2n)]:border-r-0 lg:mr-5 lg:border-r lg:border-b-0 lg:pb-2 lg:[&:last-child]:mr-0 lg:[&:last-child]:border-r-0">
+            <span
+              class="row-span-2 text-[44px] leading-none font-light tracking-[-0.03em] text-navy tabular-nums sm:mb-4 sm:block sm:text-[clamp(48px,5vw,72px)]"
+              aria-hidden="true"
+            >
+              {index + 1}
+            </span>
+            <h3 class="mb-1 text-[19px] sm:mb-2 sm:text-[20px]">
+              {step.title}
+            </h3>
+            <p class="text-[15.5px] leading-[1.5] text-ink-muted sm:text-[16px]">
+              {step.detail}
+            </p>
+          </div>
+        ))
+      }
+    </div>
+  </div>
+</section>

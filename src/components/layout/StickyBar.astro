@@ -1,0 +1,30 @@
+---
+import { Icon } from "astro-icon/components";
+import Button from "../ui/Button.astro";
+import { site } from "../../data/site";
+
+// Solo móvil: desaparece desde lg, donde la cabecera ya lleva el botón
+// de cotización. Sustituye al botón flotante del tablero de escritorio;
+// no deben convivir los dos.
+//
+// El relleno inferior suma env(safe-area-inset-bottom) para no quedar
+// debajo de la barra de gestos en los iPhone sin botón de inicio.
+---
+
+<div
+  class="sticky bottom-0 z-40 grid grid-cols-[minmax(0,1fr)_auto] gap-2.5 border-t border-line bg-white px-3.5 pt-2.5 pb-[calc(0.625rem+env(safe-area-inset-bottom))] shadow-[0_-6px_18px_rgba(14,34,69,0.1)] lg:hidden"
+>
+  <Button href="#contacto" variant="primary" size="bar">
+    Solicitar cotización
+  </Button>
+
+  <a
+    class="flex size-12 items-center justify-center rounded-full border border-navy bg-navy text-white"
+    href={site.whatsapp}
+    target="_blank"
+    rel="noopener"
+    aria-label="Escribir por WhatsApp"
+  >
+    <Icon name="whatsapp" class="size-6" aria-hidden="true" />
+  </a>
+</div>
