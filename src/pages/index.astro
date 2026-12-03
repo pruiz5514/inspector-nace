@@ -1,6 +1,7 @@
 ---
 import "../styles/global.css";
 import Header from "../components/layout/Header.astro";
+import Hero from "../components/sections/Hero.astro";
 
 // Provisional: los metadatos pasarán a SEO.astro y el header a Base.astro
 // cuando se construyan esos pasos.
@@ -17,7 +18,8 @@ import Header from "../components/layout/Header.astro";
   <body>
     <Header />
     <main>
-      <!-- Las secciones llegan en los siguientes pasos. -->
+      <Hero />
+      <!-- Las demás secciones llegan en los siguientes pasos. -->
     </main>
   </body>
 </html>

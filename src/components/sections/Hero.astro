@@ -1,0 +1,92 @@
+---
+import Button from "../ui/Button.astro";
+import { site } from "../../data/site";
+
+// Móvil: alto mínimo y contenido pegado abajo, con un velo vertical.
+// Desde lg: alto fijo, contenido arriba, velo lateral + velo inferior.
+---
+
+<section
+  id="inicio"
+  class="dark-section relative flex min-h-[660px] flex-col justify-end overflow-hidden lg:block lg:h-[720px]"
+  aria-labelledby="h-hero"
+>
+  <!-- Marcador de foto: relleno sólido hasta que haya imagen real. -->
+  <div class="absolute inset-0 bg-photo-1" aria-hidden="true"></div>
+  <div class="hero-veil absolute inset-0 lg:hidden" aria-hidden="true"></div>
+  <div class="hero-veil-side absolute inset-0 hidden lg:block" aria-hidden="true">
+  </div>
+  <div
+    class="hero-veil-bottom absolute inset-x-0 bottom-0 hidden h-1/2 lg:block"
+    aria-hidden="true"
+  >
+  </div>
+
+  <p
+    class="absolute inset-x-5 top-5 z-20 text-[13px] leading-[1.4] text-on-dark lg:inset-x-auto lg:top-6 lg:right-[clamp(20px,4vw,40px)] lg:max-w-[340px] lg:text-right lg:text-[14px]"
+  >
+    [PENDIENTE] Foto: Julio inspeccionando con casco y overol, de cuerpo entero,
+    caminando por la obra.
+  </p>
+
+  <div
+    class="container-page relative z-10 pb-9 lg:pt-[clamp(96px,13vw,168px)] lg:pb-0"
+  >
+    <h1
+      id="h-hero"
+      class="text-[40px] leading-[1.06] tracking-[-0.025em] text-white lg:text-h1 lg:leading-[1.08]"
+    >
+      Inspector NACE CIP 2 en Colombia
+    </h1>
+
+    <p
+      class="mt-4 text-[18px] leading-[1.5] text-white lg:mt-5 lg:max-w-[46ch] lg:text-[clamp(18px,1.7vw,21px)] lg:leading-[1.55]"
+    >
+      Inspección independiente de recubrimientos en tuberías, tanques y
+      estructuras.
+    </p>
+
+    <div class="mt-7 grid gap-2.5 lg:mt-9 lg:flex lg:flex-wrap lg:gap-3">
+      <Button href="#contacto" variant="primary">Solicitar cotización</Button>
+      <Button
+        href={site.whatsapp}
+        variant="outline-white"
+        target="_blank"
+        rel="noopener"
+      >
+        Escribir por WhatsApp
+      </Button>
+    </div>
+  </div>
+</section>
+
+<style>
+  /* Velos del diseño. Van aquí y no en utilidades porque cambian de
+     dirección y de paradas entre móvil y escritorio. El color sale del
+     token, no de un hexadecimal repetido. */
+  .hero-veil {
+    background: linear-gradient(
+      to top,
+      color-mix(in srgb, var(--color-navy) 96%, transparent) 0%,
+      color-mix(in srgb, var(--color-navy) 86%, transparent) 45%,
+      color-mix(in srgb, var(--color-navy) 35%, transparent) 100%
+    );
+  }
+
+  .hero-veil-side {
+    background: linear-gradient(
+      to right,
+      color-mix(in srgb, var(--color-navy) 94%, transparent) 0%,
+      color-mix(in srgb, var(--color-navy) 82%, transparent) 38%,
+      color-mix(in srgb, var(--color-navy) 38%, transparent) 100%
+    );
+  }
+
+  .hero-veil-bottom {
+    background: linear-gradient(
+      to top,
+      color-mix(in srgb, var(--color-navy) 90%, transparent),
+      transparent
+    );
+  }
+</style>
