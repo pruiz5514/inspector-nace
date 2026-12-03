@@ -85,7 +85,14 @@ Solo `container-page` es una utilidad propia. El ritmo vertical y la rejilla se 
 
 ## Formas
 
-Regla global: **todo a canto recto** (`border-radius:0`). Excepciones, en píldora (`999px`): botones, filtros, botones de icono y flechas del carrusel. Única excepción adicional: las celdas del collage del perfil, a `8px`.
+Regla global: **todo a canto recto**. En Tailwind es el valor por defecto, así que no hay que declarar nada.
+
+Excepciones, y son las únicas:
+- **Píldora** (`rounded-full`): botones, filtros, botones de icono y flechas del carrusel.
+- **8 px** (`rounded-lg`): las celdas del collage del perfil.
+- **12 px** (`rounded-xl`): la tarjeta del formulario de contacto y sus campos (entradas, selector y área de texto).
+
+El redondeo del formulario no está en el tablero: se decidió después. El resto de tarjetas, paneles y secciones **siguen a canto recto** (tarjetas de trabajo, paneles de normas, ventana de detalle), y los botones siguen en píldora. Si algún día se extiende el redondeo al resto, hazlo de una vez y no a medias: mezclar los dos lenguajes se ve peor que cualquiera de los dos puro.
 
 ## Componentes
 
@@ -137,7 +144,11 @@ Cada sección del tablero tiene un archivo, y los nombres son estos. Si añades 
 
 **Preguntas** — `<details>`/`<summary>` nativos, sin JS. El marcador propio se oculta y se usa `::after` con `+` que pasa a `−` (`\2212`) al abrir. `min-height` del summary: 64 px en móvil, 68 px en escritorio.
 
-**Formulario** — fondo blanco dentro de la sección oscura. Una columna en móvil, dos desde 640 px (los campos anchos con `grid-column:1/-1`). Campos con `border:1px solid #7C8790`, `min-height:50px` y tipografía de 16 px en móvil (evita el zoom de iOS) / 17 px en escritorio.
+**Formulario** — tarjeta blanca dentro de la sección oscura. Una columna en móvil, dos desde `sm:` (los campos anchos ocupan las dos). Tipografía de 16 px en móvil (evita el zoom de iOS) y 17 desde `lg:`.
+
+> **Se apartó del tablero a propósito**, porque el original se veía sin diseñar. Los cambios acordados: borde de campo en `--color-line` en reposo, `--color-ink-muted` al pasar por encima y `--color-ocean` al enfocar, en vez del gris fijo `#7C8790` sin estados; campos de 52 px para igualar la altura de los botones, redondeados a 12 px igual que la tarjeta; área de texto de alto fijo (160 px, 180 desde `lg:`) y sin tirador de redimensionado; selector con `appearance-none` y chevron propio en vez del nativo del sistema; botón de envío a ancho completo (`<Button block>`); y las etiquetas marcan lo **opcional** en lugar de sembrar asteriscos en lo obligatorio. El token `--color-field-border` quedó sin uso.
+
+**Tarjeta clara sobre fondo oscuro** — lleva la utilidad `light-card`. `dark-section` tiñe a todos sus descendientes y esa herencia se cuela en cualquier superficie blanca que tenga dentro, dejando el texto en azul claro sobre blanco. `light-card` lo revierte con especificidad suficiente. Si metes otra tarjeta clara en una sección oscura, ponle esta clase.
 
 **Pie** — columnas de enlaces: 2 en móvil, 3 desde 640 px, 5 desde 1000 px.
 

@@ -102,6 +102,30 @@
 
 /* Sección oscura: tiñe también lo que lleva dentro, que es justo lo que
    las utilidades no saben expresar. */
+/* Superficie clara dentro de una sección oscura (el formulario de
+   contacto). Hace falta porque dark-section tiñe a sus descendientes y
+   esa herencia se cuela en la tarjeta blanca: aquí se recuperan los
+   colores de texto normales, con más especificidad que la regla de la
+   sección. */
+@utility light-card {
+  color: var(--color-ink);
+
+  /* El `&.light-card` duplicado sube la especificidad a (0,2,1) para
+     ganarle siempre a `.dark-section p`, que es (0,1,1). Sin esto el
+     resultado dependería del orden en que Tailwind emita las reglas. */
+  &.light-card :is(h1, h2, h3) {
+    color: var(--color-navy);
+  }
+
+  &.light-card p {
+    color: var(--color-ink-muted);
+  }
+
+  &.light-card :is(a, button, input, select, textarea):focus-visible {
+    outline-color: var(--color-ocean);
+  }
+}
+
 @utility dark-section {
   background: var(--color-navy);
   color: #fff;

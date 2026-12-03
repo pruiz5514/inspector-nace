@@ -1,0 +1,178 @@
+---
+import { Icon } from "astro-icon/components";
+import Button from "../ui/Button.astro";
+import { site } from "../../data/site";
+
+// SOLO MAQUETACIÓN. El formulario todavía no envía: no tiene action ni
+// método, y falta todo lo que pide seo-landing (endpoint del servicio,
+// honeypot contra spam, campos UTM ocultos, eventos de conversión y
+// mensajes de éxito y error).
+//
+// El orden cambia entre tamaños: en móvil es título, botón, formulario y
+// datos; en escritorio los datos van sobre el botón, en la columna
+// izquierda. Se resuelve colocando cada bloque en su fila de la rejilla,
+// sin duplicar marcado.
+
+const fields = [
+  { id: "nombre", label: "Nombre", type: "text", autocomplete: "name", required: true },
+  { id: "empresa", label: "Empresa", type: "text", autocomplete: "organization", required: false },
+  { id: "correo", label: "Correo", type: "email", autocomplete: "email", required: true },
+  { id: "whatsapp", label: "WhatsApp", type: "tel", autocomplete: "tel", required: false },
+];
+
+const projectTypes = [
+  "Gasoducto u oleoducto",
+  "Tanque de almacenamiento",
+  "Estructura metálica",
+  "Piso polimérico industrial",
+  "Protección pasiva contra fuego",
+  "Capacitación o asesoría técnica",
+  "Otro",
+];
+
+const details = [
+  { term: "Correo", value: site.email, href: `mailto:${site.email}`, wrap: true },
+  { term: "WhatsApp", value: site.phoneDisplay, href: site.whatsapp, external: true },
+  { term: "Ubicación", value: site.city },
+];
+
+// Campos: borde suave en reposo, más oscuro al pasar por encima y azul al
+// enfocar. El tablero usaba un gris medio fijo (#7C8790) sin estado alguno,
+// que es lo que los hacía parecer sin diseñar.
+const fieldClass =
+  "w-full min-h-[52px] rounded-xl border border-line bg-white px-4 py-3.5 " +
+  "text-[16px] leading-[1.4] text-ink transition-colors " +
+  "placeholder:text-ink-muted/70 hover:border-ink-muted focus:border-ocean " +
+  "lg:text-[17px]";
+const labelClass =
+  "flex items-baseline gap-1.5 text-[14px] font-semibold text-navy";
+---
+
+<section
+  id="contacto"
+  aria-labelledby="h-cont"
+  class="dark-section py-14 lg:py-[clamp(64px,8vw,112px)]"
+>
+  <div
+    class="container-page lg:grid lg:grid-cols-12 lg:items-start lg:gap-x-6 lg:gap-y-[30px]"
+  >
+    <div class="lg:col-span-5 lg:row-start-1">
+      <h2 id="h-cont" class="text-[34px] lg:text-h2-dark">
+        Solicite su cotización
+      </h2>
+      <p class="mt-4 lg:mt-[30px] lg:max-w-[40ch]">
+        Indique qué necesita inspeccionar y dónde. La respuesta llega por
+        WhatsApp o por correo.
+      </p>
+    </div>
+
+    <div class="mt-6 lg:col-span-5 lg:row-start-3 lg:mt-0">
+      <Button
+        href={site.whatsapp}
+        variant="outline-white"
+        target="_blank"
+        rel="noopener"
+      >
+        Escribir por WhatsApp
+      </Button>
+    </div>
+
+    <form
+      class="light-card mt-8 grid gap-5 rounded-xl bg-white px-5 pt-7 pb-7 text-ink sm:grid-cols-2 sm:gap-x-6 sm:gap-y-[22px] lg:col-span-6 lg:col-start-7 lg:row-span-3 lg:row-start-1 lg:mt-0 lg:px-[clamp(24px,3.4vw,44px)] lg:pt-[clamp(28px,3.4vw,44px)] lg:pb-[clamp(28px,3.4vw,44px)]"
+    >
+      <p class="text-[15px] text-ink-muted sm:col-span-2">
+        Todos los campos marcados como opcionales puede dejarlos en blanco.
+      </p>
+
+      {
+        fields.map((field) => (
+          <div class="flex flex-col gap-2">
+            <label class={labelClass} for={`f-${field.id}`}>
+              {field.label}
+              {!field.required && (
+                <span class="text-[13px] font-normal text-ink-muted">
+                  opcional
+                </span>
+              )}
+            </label>
+            <input
+              class={fieldClass}
+              id={`f-${field.id}`}
+              name={field.id}
+              type={field.type}
+              autocomplete={field.autocomplete}
+              required={field.required}
+              {...(field.type === "tel" ? { inputmode: "tel" } : {})}
+            />
+          </div>
+        ))
+      }
+
+      <div class="flex flex-col gap-2 sm:col-span-2">
+        <label class={labelClass} for="f-tipo">Tipo de proyecto</label>
+        <div class="relative">
+          <select
+            class={`${fieldClass} appearance-none pr-12`}
+            id="f-tipo"
+            name="tipo_de_proyecto"
+            required
+          >
+            <option value="">Seleccione una opción</option>
+            {projectTypes.map((type) => <option>{type}</option>)}
+          </select>
+          <Icon
+            name="lucide:chevron-down"
+            class="pointer-events-none absolute top-1/2 right-4 size-5 -translate-y-1/2 text-ocean"
+            aria-hidden="true"
+          />
+        </div>
+      </div>
+
+      <div class="flex flex-col gap-2 sm:col-span-2">
+        <label class={labelClass} for="f-mensaje">
+          Mensaje
+          <span class="text-[13px] font-normal text-ink-muted">opcional</span>
+        </label>
+        <textarea
+          class={`${fieldClass} h-40 resize-none lg:h-[180px]`}
+          id="f-mensaje"
+          name="mensaje"
+          placeholder="Qué necesita inspeccionar, dónde y para cuándo."></textarea>
+      </div>
+
+      <div class="sm:col-span-2">
+        <Button variant="primary" type="submit" block>Enviar solicitud</Button>
+        <p class="mt-3.5 text-center text-[13.5px] text-ink-muted">
+          [PENDIENTE] El formulario todavía no envía: falta conectar el
+          servicio.
+        </p>
+      </div>
+    </form>
+
+    <dl
+      class="mt-8 border-t border-white/35 lg:col-span-5 lg:row-start-2 lg:mt-0"
+    >
+      {
+        details.map((item) => (
+          <div class="grid grid-cols-[100px_1fr] gap-3 border-b border-white/35 py-3.5 lg:grid-cols-[120px_1fr] lg:py-4">
+            <dt class="font-semibold">{item.term}</dt>
+            <dd class:list={["m-0", item.wrap && "break-words"]}>
+              {item.href ? (
+                <a
+                  href={item.href}
+                  {...(item.external
+                    ? { target: "_blank", rel: "noopener" }
+                    : {})}
+                >
+                  {item.value}
+                </a>
+              ) : (
+                item.value
+              )}
+            </dd>
+          </div>
+        ))
+      }
+    </dl>
+  </div>
+</section>

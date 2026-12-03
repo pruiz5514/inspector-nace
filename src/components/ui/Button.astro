@@ -13,6 +13,8 @@ interface Props extends Omit<HTMLAttributes<"a">, "href"> {
    * y 44 en el header.
    */
   size?: Size;
+  /** Ancho completo también desde sm. Por defecto se encoge al contenido. */
+  block?: boolean;
   class?: string;
 }
 
@@ -20,17 +22,27 @@ const {
   href,
   variant = "primary",
   size = "default",
+  block = false,
   class: extra = "",
+  // Se saca del resto: si se deja en el spread, el type="button" escrito
+  // en la plantilla gana y un submit deja de enviar.
+  type,
   ...rest
 } = Astro.props;
 
-// Ancho completo en móvil, automático desde sm. Píldora: una de las
-// excepciones a la regla de canto recto (ver la skill diseno-landing).
+const buttonType = type ?? "button";
+
+// Píldora: una de las excepciones a la regla de canto recto (ver la skill
+// diseno-landing). El ancho y el display se calculan aquí en vez de
+// acumular clases, porque dos utilidades del mismo grupo entran en
+// conflicto y Tailwind no respeta el orden en que se escriben.
 const base =
-  "flex w-full items-center justify-center gap-2.5 rounded-full border " +
+  "flex items-center justify-center gap-2.5 rounded-full border " +
   "font-semibold text-[13px] uppercase leading-none tracking-[0.12em] " +
   "no-underline cursor-pointer transition-[filter] duration-150 " +
-  "hover:brightness-[0.92] sm:inline-flex sm:w-auto sm:tracking-[0.14em]";
+  "hover:brightness-[0.92] sm:tracking-[0.14em]";
+
+const widthClass = block ? "w-full" : "w-full sm:inline-flex sm:w-auto";
 
 const sizes: Record<Size, string> = {
   default: "min-h-[52px] px-6 sm:px-7",
@@ -44,7 +56,7 @@ const variants: Record<Variant, string> = {
   "outline-blue": "bg-transparent border-ocean text-ocean",
 };
 
-const className = [base, sizes[size], variants[variant], extra]
+const className = [base, widthClass, sizes[size], variants[variant], extra]
   .filter(Boolean)
   .join(" ");
 ---
@@ -55,7 +67,7 @@ const className = [base, sizes[size], variants[variant], extra]
       <slot />
     </a>
   ) : (
-    <button class={className} type="button" {...rest}>
+    <button class={className} type={buttonType} {...rest}>
       <slot />
     </button>
   )
