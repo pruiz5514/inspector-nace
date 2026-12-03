@@ -1,0 +1,58 @@
+---
+import type { HTMLAttributes } from "astro/types";
+
+type Variant = "primary" | "outline-white" | "outline-blue";
+type Size = "default" | "compact";
+
+interface Props extends Omit<HTMLAttributes<"a">, "href"> {
+  /** Si viene, se renderiza como <a>; si no, como <button>. */
+  href?: string;
+  variant?: Variant;
+  /** `compact` es el del header: 44px de alto, menos relleno. */
+  size?: Size;
+  class?: string;
+}
+
+const {
+  href,
+  variant = "primary",
+  size = "default",
+  class: extra = "",
+  ...rest
+} = Astro.props;
+
+// Ancho completo en móvil, automático desde sm. Píldora: una de las
+// excepciones a la regla de canto recto (ver la skill diseno-landing).
+const base =
+  "flex w-full items-center justify-center gap-2.5 rounded-full border " +
+  "font-semibold text-[13px] uppercase leading-none tracking-[0.12em] " +
+  "no-underline cursor-pointer transition-[filter] duration-150 " +
+  "hover:brightness-[0.92] sm:inline-flex sm:w-auto sm:tracking-[0.14em]";
+
+const sizes: Record<Size, string> = {
+  default: "min-h-[52px] px-6 sm:px-7",
+  compact: "min-h-[44px] px-[18px]",
+};
+
+const variants: Record<Variant, string> = {
+  primary: "bg-accent border-accent text-white",
+  "outline-white": "bg-transparent border-white text-white",
+  "outline-blue": "bg-transparent border-ocean text-ocean",
+};
+
+const className = [base, sizes[size], variants[variant], extra]
+  .filter(Boolean)
+  .join(" ");
+---
+
+{
+  href ? (
+    <a class={className} href={href} {...rest}>
+      <slot />
+    </a>
+  ) : (
+    <button class={className} type="button" {...rest}>
+      <slot />
+    </button>
+  )
+}

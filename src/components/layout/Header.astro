@@ -1,0 +1,114 @@
+---
+import { Icon } from "astro-icon/components";
+import Button from "../ui/Button.astro";
+import { site, navLinks } from "../../data/site";
+
+// Móvil: cabecera pegajosa con hamburguesa que abre un panel.
+// Desde lg (1024px): deja de ser pegajosa y el menú pasa a horizontal.
+// A 768px (md) la cabecera de escritorio se desborda 62px: medido, no estimado.
+---
+
+<header
+  class="sticky top-0 z-50 border-t-4 border-t-navy border-b border-b-line bg-white lg:static"
+>
+  <div
+    class="container-page flex min-h-16 items-center justify-between gap-2 pr-2 lg:grid lg:min-h-20 lg:grid-cols-[auto_1fr_auto] lg:gap-6 lg:pr-[clamp(20px,4vw,40px)]"
+  >
+    <a href="#inicio" class="flex min-w-0 flex-col leading-[1.25] no-underline">
+      <span
+        class="text-[17px] font-medium tracking-[-0.01em] text-navy lg:text-[19px]"
+        >{site.name}</span
+      >
+      <span class="text-[12.5px] text-ink-muted lg:text-[13px]">{site.role}</span>
+    </a>
+
+    <!-- Menú de escritorio -->
+    <nav class="hidden lg:flex lg:justify-center lg:gap-[34px]" aria-label="Principal">
+      {
+        navLinks.map((link) => (
+          <a
+            href={link.href}
+            class="inline-flex items-center gap-[7px] py-3 text-[16px] font-medium text-navy no-underline hover:text-ocean"
+          >
+            {link.label}
+            <Icon name="lucide:chevron-down" class="size-4" aria-hidden="true" />
+          </a>
+        ))
+      }
+    </nav>
+
+    <!-- Acciones de escritorio -->
+    <div class="hidden lg:flex lg:items-center lg:gap-2">
+      <Button href="#contacto" variant="outline-blue" size="compact">
+        Solicitar cotización
+      </Button>
+      <a
+        class="inline-flex size-11 items-center justify-center rounded-full text-ocean hover:bg-sky-light"
+        href={site.whatsapp}
+        target="_blank"
+        rel="noopener"
+        aria-label="Escribir por WhatsApp"
+      >
+        <Icon name="whatsapp" class="size-6" aria-hidden="true" />
+      </a>
+      <a
+        class="inline-flex size-11 items-center justify-center rounded-full text-ocean hover:bg-sky-light"
+        href="#preguntas"
+        aria-label="Buscar: ir a preguntas frecuentes"
+      >
+        <Icon name="lucide:search" class="size-6" aria-hidden="true" />
+      </a>
+    </div>
+
+    <!-- Menú móvil: <details> nativo, sin JavaScript -->
+    <details class="group lg:hidden">
+      <summary
+        class="flex size-11 cursor-pointer list-none items-center justify-center rounded-full text-ocean [&::-webkit-details-marker]:hidden"
+        aria-label="Abrir o cerrar el menú"
+      >
+        <Icon
+          name="lucide:menu"
+          class="size-[26px] group-open:hidden"
+          aria-hidden="true"
+        />
+        <Icon
+          name="lucide:x"
+          class="hidden size-[26px] group-open:block"
+          aria-hidden="true"
+        />
+      </summary>
+
+      <nav
+        class="absolute inset-x-0 top-full border-b border-navy bg-white shadow-[0_12px_24px_rgba(14,34,69,0.12)]"
+        aria-label="Principal"
+      >
+        {
+          navLinks.map((link) => (
+            <a
+              href={link.href}
+              class="flex min-h-14 items-center justify-between border-t border-line px-5 text-[19px] font-medium text-navy no-underline"
+            >
+              {link.label}
+              <Icon
+                name="lucide:arrow-right"
+                class="size-5 text-ocean"
+                aria-hidden="true"
+              />
+            </a>
+          ))
+        }
+        <div class="grid gap-2.5 border-t border-line px-5 pt-4 pb-5">
+          <Button href="#contacto" variant="primary">Solicitar cotización</Button>
+          <Button
+            href={site.whatsapp}
+            variant="outline-blue"
+            target="_blank"
+            rel="noopener"
+          >
+            Escribir por WhatsApp
+          </Button>
+        </div>
+      </nav>
+    </details>
+  </div>
+</header>

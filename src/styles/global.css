@@ -1,0 +1,119 @@
+@import "tailwindcss";
+
+/* Las skills documentan clases de ejemplo; sin esto Tailwind las escanea
+   y las mete en el bundle como CSS muerto. */
+@source not "../../.claude";
+
+@theme {
+  --color-navy: #0E2245;
+  --color-ocean: #0A4DA3;
+  --color-sky: #A8D8EC;
+  --color-sky-light: #EAF5FA;
+  --color-gray-light: #F5F5F5;
+  --color-sand: #E4E2DE;
+
+  --color-ink: #1B1D1F;
+  --color-ink-muted: #4E5258;
+  --color-line: #D9DDE1;
+
+  --color-accent: #D6262F;
+  --color-accent-dark: #B71C2B;
+  --color-accent-rust: #C2331F;
+  --color-accent-wine: #A61E4D;
+
+  --color-photo-1: #3E5E85;
+  --color-photo-2: #4F6F96;
+  --color-photo-3: #5C7BA0;
+  --color-photo-4: #466690;
+
+  /* Texto sobre fondo oscuro y sobre foto. */
+  --color-on-dark: #DCE5F1;
+  --color-on-photo: #E6EEF6;
+  --color-field-border: #7C8790;
+
+  --font-sans: "Hanken Grotesk", system-ui, sans-serif;
+
+  --text-h1: clamp(36px, 5.2vw, 64px);
+  --text-h2-section: clamp(30px, 3.4vw, 40px);
+  --text-h2-dark: clamp(34px, 4.2vw, 52px);
+}
+
+@layer base {
+  body {
+    background: #fff;
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    font-size: 17px;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+
+  h1,
+  h2,
+  h3 {
+    font-weight: 500;
+    color: var(--color-navy);
+    letter-spacing: -0.015em;
+    line-height: 1.14;
+  }
+
+  a {
+    color: inherit;
+  }
+
+  :is(a, button, summary, input, select, textarea):focus-visible {
+    outline: 3px solid var(--color-ocean);
+    outline-offset: 3px;
+  }
+
+  /* El diseño usa trazo de 1,5; los iconos de Lucide vienen con 2. El
+     atributo de presentación del <path> le gana a la herencia, así que hay
+     que apuntar a las formas. astro-icon define un <symbol> y lo reutiliza
+     con <use>, y los <use> reflejan el estilo del símbolo referenciado.
+     Los iconos de marca son macizos y no llevan trazo: no les afecta. */
+  :is(svg symbol, svg[data-icon])
+    :is(path, circle, rect, line, polyline, polygon, ellipse) {
+    stroke-width: 1.5;
+  }
+
+  @media (width >= theme(--breakpoint-lg)) {
+    body {
+      font-size: 18px;
+      line-height: 1.65;
+    }
+
+    h1,
+    h2,
+    h3 {
+      line-height: 1.12;
+    }
+  }
+}
+
+/* Contenedor de la página. En móvil el clamp ya resuelve a 20px, así que
+   una sola declaración cubre las dos capas del diseño. */
+@utility container-page {
+  margin-inline: auto;
+  max-width: 1200px;
+  padding-inline: clamp(20px, 4vw, 40px);
+}
+
+/* Sección oscura: tiñe también lo que lleva dentro, que es justo lo que
+   las utilidades no saben expresar. */
+@utility dark-section {
+  background: var(--color-navy);
+  color: #fff;
+
+  & :is(h1, h2, h3) {
+    color: #fff;
+  }
+
+  & p {
+    color: var(--color-on-dark);
+  }
+
+  & :is(a, button):focus-visible {
+    outline-color: #fff;
+  }
+}

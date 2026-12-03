@@ -5,6 +5,8 @@ Landing de una sola página, en español, para captar cotizaciones de inspecció
 ## Stack y comandos
 - Astro, sitio estático, sin backend propio.
 - `npm run dev` (desarrollo), `npm run build` (producción), `npm run preview`.
+- Iconos: `astro-icon` con un solo juego, `lucide`. Lo que no exista ahí va como `.svg` en `src/icons/`. Nunca SVG a mano en los componentes.
+- Node: usa la versión del `.nvmrc` (`nvm use`); Astro 7 exige >= 22.23.4.
 - Formulario: servicio externo [FORMSPREE / WEB3FORMS — PENDIENTE].
 - Despliegue: [CLOUDFLARE PAGES / NETLIFY — PENDIENTE]. Dominio: [PENDIENTE].
 
